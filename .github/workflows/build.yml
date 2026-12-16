@@ -2,6 +2,8 @@ name: Build OTHERWHERE.jar
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -22,13 +24,13 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.14'
 
       - name: Extract source project
         run: unzip -q OTHERWHERE-jar-NeoForge-1.21.1-source-with-build-workflow.zip
 
       - name: Build mod
-        run: gradle -p OTHERWHERE-jar build --no-daemon
+        run: gradle -p OTHERWHERE-jar build --no-daemon --stacktrace
 
       - name: Upload compiled mod
         uses: actions/upload-artifact@v4
