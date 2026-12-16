@@ -29,6 +29,10 @@ jobs:
       - name: Extract source project
         run: unzip -q OTHERWHERE-jar-NeoForge-1.21.1-source-with-build-workflow.zip
 
+      - name: Apply NeoForge 1.21.1 sound registry compatibility fix
+        run: |
+          sed -i 's/SoundEvents.AMBIENT_CAVE, SoundSource.AMBIENT/SoundEvents.AMBIENT_CAVE.value(), SoundSource.AMBIENT/' OTHERWHERE-jar/src/main/java/dev/baseplate/otherwhere/event/WorldEventController.java
+
       - name: Build mod
         run: gradle -p OTHERWHERE-jar build --no-daemon --stacktrace
 
